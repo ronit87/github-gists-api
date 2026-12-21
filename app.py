@@ -3,7 +3,7 @@ import json
 import logging
 import re
 import time
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -125,4 +125,4 @@ class GistsHandler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     logging.info("Starting server on port 8080")
-    HTTPServer(("0.0.0.0", 8080), GistsHandler).serve_forever()
+    ThreadingHTTPServer(("0.0.0.0", 8080), GistsHandler).serve_forever()
