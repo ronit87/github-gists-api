@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: github-gists-api
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/ronit87/github-gists-api.git
+    targetRevision: feat/minikube-helm-argocd-prometheus
+    path: helm/github-gists-api
+    helm:
+      releaseName: github-gists-api
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: github-gists
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - PruneLast=true
